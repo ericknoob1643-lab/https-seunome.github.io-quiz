@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Arboviroses</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+  background: #22c55e;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #16a34a;
+}
+
+#feedback {
+  margin-top: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2 id="pergunta"></h2>
+  <div id="respostas"></div>
+  <p id="feedback"></p>
+  <h3 id="resultado"></h3>
+  <button onclick="reiniciar()" id="btnReiniciar" style="display:none;">Reiniciar</button>
+</div>
+
+<script>
+const quiz = [
+
+{pergunta:"O principal vetor urbano das arboviroses no Brasil pertence a qual gênero?", op:["Culex","Aedes","Anopheles","Psorophora"], correta:1},
+
+{pergunta:"Qual característica do Aedes aegypti favorece sua adaptação urbana?", op:["Preferência por água suja","Oviposição em água limpa parada","Atividade noturna exclusiva","Ciclo apenas rural"], correta:1},
+
+{pergunta:"Quantos sorotipos do vírus da dengue existem?", op:["2","3","4","5"], correta:2},
+
+{pergunta:"A infecção secundária por dengue pode levar a:", op:["Imunidade vitalícia","Forma grave por ADE","Infecção leve","Proteção cruzada total"], correta:1},
+
+{pergunta:"ADE significa:", op:["Aumento da defesa imunológica","Antibody-dependent enhancement","Doença endêmica aguda","Ação direta do endotélio"], correta:1},
+
+{pergunta:"O vírus da Zika pertence à família:", op:["Togaviridae","Flaviviridae","Retroviridae","Coronaviridae"], correta:1},
+
+{pergunta:"Chikungunya pertence à família:", op:["Flaviviridae","Togaviridae","Herpesviridae","Paramyxoviridae"], correta:1},
+
+{pergunta:"Qual arbovirose está mais associada à microcefalia?", op:["Dengue","Zika","Chikungunya","Febre amarela"], correta:1},
+
+{pergunta:"Principal sintoma diferenciador da chikungunya:", op:["Tosse seca","Dor articular intensa","Diarreia","Convulsões"], correta:1},
+
+{pergunta:"O período de incubação da dengue geralmente é:", op:["1-2 dias","4-10 dias","15-20 dias","30 dias"], correta:1},
+
+{pergunta:"Aedes aegypti tem maior atividade:", op:["Noturna","Diurna","Crepúsculo apenas","Aleatória"], correta:1},
+
+{pergunta:"Qual exame detecta antígeno precoce da dengue?", op:["IgG","NS1","Hemograma","PCR apenas tardio"], correta:1},
+
+{pergunta:"Plaquetopenia na dengue indica:", op:["Cura","Gravidade potencial","Infecção bacteriana","Erro laboratorial"], correta:1},
+
+{pergunta:"Zika também pode ser transmitida por:", op:["Ar","Contato casual","Via sexual","Alimentos"], correta:2},
+
+{pergunta:"Reservatório urbano principal:", op:["Macacos","Aves","Ser humano","Roedores"], correta:2},
+
+{pergunta:"Exantema é comum em:", op:["Dengue","Zika","Ambos","Nenhum"], correta:2},
+
+{pergunta:"Qual vetor secundário pode transmitir arboviroses?", op:["Culex","Aedes albopictus","Anopheles","Mosca doméstica"], correta:1},
+
+{pergunta:"Forma grave da dengue envolve:", op:["Hipertensão","Extravasamento plasmático","Hiperglicemia","Bradicardia"], correta:1},
+
+{pergunta:"A principal estratégia de controle é:", op:["Vacinação universal","Eliminar criadouros","Antibiótico","Isolamento"], correta:1},
+
+{pergunta:"O termo arbovírus significa:", op:["Vírus aéreo","Vírus intestinal","Vírus transmitido por artrópodes","Vírus raro"], correta:2},
+
+{pergunta:"Chikungunya pode causar:", op:["Artralgia crônica","Cegueira","Hepatite","Asma"], correta:0},
+
+{pergunta:"Zika geralmente apresenta evolução:", op:["Grave","Fatal","Leve","Crônica"], correta:2},
+
+{pergunta:"Vacina da dengue:", op:["Não existe","Existe com indicação específica","Universal obrigatória","Só experimental"], correta:1},
+
+{pergunta:"Período de viremia dengue:", op:["Antes da febre","Durante início da febre","Após c
